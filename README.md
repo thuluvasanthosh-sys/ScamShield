@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # ScamShield – Online Scam & Message Safety Checker
 
 ScamShield is a privacy-first, client-side web application that helps users inspect suspicious URLs, detect scam wording in messages, identify fake job offer red flags, view a calibrated **Low / Medium / High** risk score, read tailored safety recommendations, and explore common online scam examples.
@@ -43,3 +44,7 @@ Using Node.js:
 ```powershell
 node tests/analyzer.test.js
 ```
+=======
+# ScamShield
+ScamShield is a website that helps users identify potentially fraudulent messages, suspicious links, fake job offers, and online scams before they become victims.
+>>>>>>> 0557a2771d290a589ee72605dae95b0bd84a3194
