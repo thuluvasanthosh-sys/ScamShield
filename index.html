@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScamShield – Online Scam &amp; Message Safety Checker</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="src/engine/rules.js"></script>
+  <script defer src="src/engine/urlAnalyzer.js"></script>
+  <script defer src="src/engine/messageAnalyzer.js"></script>
+  <script defer src="src/engine/examples.js"></script>
+  <script defer src="src/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">ScamShield</h1>
+          <p class="brand-subtitle">Online Scam &amp; Message Safety Checker</p>
+        </div>
+      </div>
+
+      <nav class="topbar-nav" aria-label="Primary navigation">
+        <a href="#scanner-section">Scanner</a>
+        <a href="#examples-section">Common Scams</a>
+        <a href="#safety-section">Safety Tips</a>
+      </nav>
+
+      <div class="privacy-pill" title="All analysis runs locally in your browser">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>100% Local &amp; Private</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Instant Heuristic Safety Check</span>
+        <h2>Spot phishing links, scam messages, and fake job offers in seconds.</h2>
+        <p>
+          Paste a suspicious SMS, email, recruiter pitch, or website URL. ScamShield checks for
+          typosquatted domains, urgency manipulation, credential traps, and job-scam red flags —
+          all directly in your browser.
+        </p>
+      </div>
+    </section>
+
+    <section id="scanner-section" class="scanner-grid" aria-label="Scam Scanner">
+      <div class="card scanner-card">
+        <div class="mode-tabs" role="tablist" aria-label="Analysis mode">
+          <button
+            type="button"
+            class="mode-tab active"
+            role="tab"
+            aria-selected="true"
+            data-mode="message"
+            id="tab-message"
+          >
+            Message &amp; Text
+          </button>
+          <button
+            type="button"
+            class="mode-tab"
+            role="tab"
+            aria-selected="false"
+            data-mode="url"
+            id="tab-url"
+          >
+            Suspicious URL
+          </button>
+          <button
+            type="button"
+            class="mode-tab"
+            role="tab"
+            aria-selected="false"
+            data-mode="job"
+            id="tab-job"
+          >
+            Fake Job Checker
+          </button>
+        </div>
+
+        <form id="scan-form" novalidate>
+          <div id="url-input-group" class="input-group hidden">
+            <label for="url-input">Website URL or Link</label>
+            <input
+              type="text"
+              id="url-input"
+              name="url"
+              placeholder="e.g., https://paypa1-secure-verify.xyz/login"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <p class="input-hint">
+              Tip: Copy the link address without clicking it, then paste it here.
+            </p>
+          </div>
+
+          <div id="message-input-group" class="input-group">
+            <div class="label-row">
+              <label for="message-input" id="message-label">Suspicious Message, Email, or DM</label>
+              <span class="char-count" id="char-count">0 chars</span>
+            </div>
+            <textarea
+              id="message-input"
+              name="message"
+              rows="7"
+              placeholder="Paste the SMS, email, WhatsApp/Telegram message, or job offer here. Any URLs inside the text are automatically extracted and scanned too..."
+            ></textarea>
+            <p class="input-hint" id="message-hint">
+              Embedded links inside your message are automatically inspected alongside scam wording.
+            </p>
+          </div>
+
+          <div id="form-error" class="form-error hidden" role="alert"></div>
+
+          <div class="action-bar">
+            <button type="submit" class="btn btn-primary" id="analyze-btn">
+              Analyze Safety
+            </button>
+            <button type="button" class="btn btn-secondary" id="clear-btn">
+              Clear
+            </button>
+            <button type="button" class="btn btn-ghost" id="sample-btn">
+              Try Sample Scam
+            </button>
+          </div>
+        </form>
+
+        <div class="history-panel" id="history-panel">
+          <div class="history-header">
+            <h3>Recent Checks</h3>
+            <button type="button" class="link-btn" id="clear-history-btn">Clear</button>
+          </div>
+          <ul class="history-list" id="history-list">
+            <li class="history-empty">No scans yet. Run a check or try an example below.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card results-card" id="results-card" aria-live="polite">
+        <div id="results-empty" class="results-empty">
+          <div class="empty-shield" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <circle cx="12" cy="11" r="2.5" />
+              <path d="M12 13.5v3" />
+            </svg>
+          </div>
+          <h3>Ready to Inspect</h3>
+          <p>
+            Enter a URL, message, or job offer on the left and click <strong>Analyze Safety</strong>
+            to generate a risk score, highlighted red flags, and tailored safety advice.
+          </p>
+          <div class="risk-legend">
+            <span class="badge badge-low">Low (0–24)</span>
+            <span class="badge badge-medium">Medium (25–59)</span>
+            <span class="badge badge-high">High (60–100)</span>
+          </div>
+        </div>
+
+        <div id="results-content" class="results-content hidden">
+          <div class="score-header">
+            <div class="gauge-wrap">
+              <svg class="gauge-svg" viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="gauge-track" cx="60" cy="60" r="50" />
+                <circle class="gauge-progress" id="gauge-progress" cx="60" cy="60" r="50" />
+              </svg>
+              <div class="gauge-center">
+                <span class="gauge-score" id="risk-score-value">0</span>
+                <span class="gauge-max">/100</span>
+              </div>
+            </div>
+
+            <div class="score-summary">
+              <div class="score-badges">
+                <span class="badge" id="risk-level-badge">Low Risk</span>
+                <span class="category-chip" id="scam-category-chip">General Safety Check</span>
+              </div>
+              <h3 id="result-headline">Assessment Complete</h3>
+              <p id="result-subcopy"></p>
+            </div>
+          </div>
+
+          <div id="highlighted-preview-section" class="sub-panel hidden">
+            <h4>Detected Phrases in Message</h4>
+            <div id="highlighted-preview" class="highlighted-preview"></div>
+          </div>
+
+          <div class="findings-section">
+            <h4>Warning Signs &amp; Technical Findings (<span id="findings-count">0</span>)</h4>
+            <ul id="findings-list" class="findings-list"></ul>
+          </div>
+
+          <div id="url-breakdown-section" class="sub-panel hidden">
+            <h4>Inspected URL Details</h4>
+            <div id="url-breakdown-list" class="url-breakdown-list"></div>
+          </div>
+
+          <div class="recommendations-section">
+            <h4>Safety Tips &amp; Recommendations</h4>
+            <ul id="recommendations-list" class="recommendations-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="examples-section" class="section-block">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">Learn by Example</span>
+          <h2>Common Online Scams</h2>
+          <p>Review real-world scam patterns and click <strong>Test in Scanner</strong> to see how ScamShield flags them.</p>
+        </div>
+      </div>
+      <div id="examples-grid" class="examples-grid"></div>
+    </section>
+
+    <section id="safety-section" class="section-block safety-grid">
+      <div class="card">
+        <span class="eyebrow">Proactive Defense</span>
+        <h2>Core Safety Tips</h2>
+        <div id="safety-tips-list" class="tips-stack"></div>
+      </div>
+      <div class="card emergency-card">
+        <span class="eyebrow">Incident Response</span>
+        <h2>Already Clicked or Replied?</h2>
+        <ol id="emergency-steps-list" class="emergency-list"></ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>
+        <strong>ScamShield</strong> uses local heuristic analysis for educational and defensive screening.
+        Always verify critical financial or account requests through official channels.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
